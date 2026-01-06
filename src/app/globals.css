@@ -1,0 +1,61 @@
+:root {
+  /* Typography */
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+
+  /* Colors - Warm neutral palette */
+  --color-bg: #faf9f7;
+  --color-card-bg: #ffffff;
+  --color-image-bg: #f3f2ef;
+
+  --color-text-primary: #1a1917;
+  --color-text-secondary: #4a4845;
+  --color-text-muted: #8a8784;
+
+  --color-border: #e8e6e3;
+  --color-border-hover: #d4d2cf;
+
+  --color-placeholder-start: #eeede9;
+  --color-placeholder-end: #e4e3df;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background-color: #1a1917;
+  color: #ffffff;
+}
