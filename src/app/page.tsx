@@ -7,11 +7,7 @@ export default function Home() {
     <div className={styles.page}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>Day 12</p>
-        <h1 className={styles.title}>A Gallery of My First 11 Projects</h1>
-        <p className={styles.subtitle}>
-          A reflection on the journey so far — each project a stepping stone,
-          each day a lesson learned.
-        </p>
+        <h1 className={styles.title}>My 11 Shipmas Projects</h1>
       </header>
 
       <main className={styles.main}>
@@ -24,7 +20,7 @@ export default function Home() {
 
       <footer className={styles.footer}>
         <p className={styles.footerText}>
-          Built with care during Shipmas 2024
+          Built with care during Shipmas
         </p>
       </footer>
     </div>

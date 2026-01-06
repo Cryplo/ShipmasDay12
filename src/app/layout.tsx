@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "My 2025 Shipmas",
-  description: "A gallery of my first 11 Shipmas projects",
+  description: "A gallery of my 11 Shipmas projects",
 };
 
 export default function RootLayout({
