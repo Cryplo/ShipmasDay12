@@ -15,9 +15,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
         className={styles.link}
       >
         <div className={styles.imageContainer}>
-          <div className={styles.imagePlaceholder}>
-            <span className={styles.dayBadge}>Day {project.day}</span>
-          </div>
+          <img
+            src={project.thumbnail}
+            alt={project.title}
+            className={styles.image}
+          />
+          <span className={styles.dayBadge}>Day {project.day}</span>
         </div>
         <div className={styles.content}>
           <h2 className={styles.title}>{project.title}</h2>

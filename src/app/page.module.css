@@ -2,38 +2,88 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background:
+    radial-gradient(ellipse at top, rgba(0, 39, 76, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(74, 158, 255, 0.08) 0%, transparent 50%),
+    var(--color-bg);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100px 100px;
+  pointer-events: none;
+  opacity: 0.5;
 }
 
 .header {
-  padding: 80px 40px 60px;
+  padding: 120px 40px 80px;
   text-align: center;
-  max-width: 680px;
+  max-width: 800px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  animation: headerFadeIn 1s ease;
+}
+
+@keyframes headerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin: 0 0 16px 0;
+  color: #4a9eff;
+  margin: 0 0 20px 0;
+  text-shadow: 0 0 20px rgba(74, 158, 255, 0.3);
+  animation: eyebrowGlow 3s ease-in-out infinite;
+}
+
+@keyframes eyebrowGlow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(74, 158, 255, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(74, 158, 255, 0.5);
+  }
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(32px, 5vw, 48px);
+  font-size: clamp(40px, 6vw, 72px);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--color-text-primary);
-  margin: 0 0 20px 0;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin: 0 0 24px 0;
+  padding-bottom: 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #888888 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .subtitle {
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.6;
   color: var(--color-text-secondary);
@@ -42,52 +92,31 @@
 
 .main {
   flex: 1;
-  padding: 0 40px 80px;
-  max-width: 1280px;
-  margin: 0 auto;
+  padding: 0 0 120px;
   width: 100%;
+  position: relative;
+  z-index: 1;
+  animation: mainFadeIn 1.2s ease 0.3s backwards;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-@media (max-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+@keyframes mainFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
   }
-
-  .header {
-    padding: 60px 32px 48px;
-  }
-
-  .main {
-    padding: 0 32px 60px;
-  }
-}
-
-@media (max-width: 640px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .header {
-    padding: 48px 24px 40px;
-  }
-
-  .main {
-    padding: 0 24px 48px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .footer {
-  padding: 32px 40px;
+  padding: 40px 40px;
   border-top: 1px solid var(--color-border);
   text-align: center;
+  background: linear-gradient(180deg, transparent 0%, var(--color-bg) 50%);
+  position: relative;
+  z-index: 1;
 }
 
 .footerText {
@@ -96,5 +125,39 @@
   font-weight: 400;
   color: var(--color-text-muted);
   margin: 0;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 1024px) {
+  .header {
+    padding: 80px 32px 60px;
+  }
+
+  .main {
+    padding: 0 0 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 60px 24px 48px;
+  }
+
+  .main {
+    padding: 0 0 60px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 48px 16px 40px;
+  }
+
+  .footer {
+    padding: 32px 16px;
+  }
 }

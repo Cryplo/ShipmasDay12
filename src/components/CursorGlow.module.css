@@ -1,0 +1,28 @@
+.cursorGlow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 39, 76, 0.15) 0%,
+    rgba(74, 158, 255, 0.08) 30%,
+    transparent 70%
+  );
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mix-blend-mode: screen;
+}
+
+.cursorGlow.visible {
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .cursorGlow {
+    display: none;
+  }
+}

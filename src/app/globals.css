@@ -4,20 +4,25 @@
   --font-body: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
 
-  /* Colors - Warm neutral palette */
-  --color-bg: #faf9f7;
-  --color-card-bg: #ffffff;
-  --color-image-bg: #f3f2ef;
+  /* Colors - Dark AI Startup Theme */
+  --color-bg: #0a0a0a;
+  --color-bg-secondary: #111111;
+  --color-card-bg: #141414;
+  --color-image-bg: #0f0f0f;
 
-  --color-text-primary: #1a1917;
-  --color-text-secondary: #4a4845;
-  --color-text-muted: #8a8784;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a1a1a1;
+  --color-text-muted: #666666;
 
-  --color-border: #e8e6e3;
-  --color-border-hover: #d4d2cf;
+  --color-border: #1f1f1f;
+  --color-border-hover: #2a2a2a;
 
-  --color-placeholder-start: #eeede9;
-  --color-placeholder-end: #e4e3df;
+  --color-accent: #00274C;
+  --color-accent-hover: #003d7a;
+  --color-accent-muted: #001a33;
+
+  --color-placeholder-start: #1a1a1a;
+  --color-placeholder-end: #222222;
 }
 
 *,
@@ -56,6 +61,6 @@ a {
 }
 
 ::selection {
-  background-color: #1a1917;
+  background-color: var(--color-accent);
   color: #ffffff;
 }
